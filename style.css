@@ -374,6 +374,29 @@ textarea {
   transition: transform 0.5s ease;
 }
 
+.image-placeholder {
+  min-height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  color: #555;
+  background: linear-gradient(135deg, #eeeeee, #d9d9d9);
+  font-weight: 700;
+}
+
+.image-placeholder span:first-child {
+  font-size: 2.6rem;
+}
+
+.image-placeholder span:last-child {
+  font-size: 0.9rem;
+}
+
 .product-card:hover .product-image img {
   transform: scale(1.04);
 }
@@ -654,8 +677,18 @@ textarea {
   }
 
   .nav-links {
-    justify-content: center;
+    justify-content: flex-start;
     gap: 14px 18px;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px 2px 12px;
+    scrollbar-width: thin;
+  }
+
+  .nav-links a {
+    flex: 0 0 auto;
+    white-space: nowrap;
   }
 
   .hero {
