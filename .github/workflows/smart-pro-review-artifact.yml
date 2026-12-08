@@ -1,0 +1,61 @@
+name: Build SMART PRO review artifact (no deployment)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-review-artifact:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out unchanged production homepage
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: production-site
+          persist-credentials: false
+
+      - name: Fetch confirmed SMART PRO development source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "abf-billing-pro-development-2026-12-08" \
+            "https://github.com/abu-fatima-oman-car-accessories/abufatima-car-accessories-oman.git" \
+            smart-pro-source
+
+      - name: Assemble and verify review artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          test -f production-site/index.html
+          test -f production-site/style.css
+          test -f smart-pro-source/smart-pro/index.html
+          test -f smart-pro-source/smart-pro/manifest.json
+          test -f smart-pro-source/smart-pro/sw.js
+
+          mkdir -p artifact
+          rsync -a --exclude='.git/' --exclude='.github/' production-site/ artifact/
+          mkdir -p artifact/smart-pro
+          rsync -a --delete smart-pro-source/smart-pro/ artifact/smart-pro/
+
+          # Prove the production homepage and stylesheet were copied byte-for-byte.
+          cmp production-site/index.html artifact/index.html
+          cmp production-site/style.css artifact/style.css
+
+          # Confirm the PWA entry files are present in the requested subdirectory.
+          test -f artifact/smart-pro/index.html
+          test -f artifact/smart-pro/manifest.json
+          test -f artifact/smart-pro/sw.js
+
+          echo "Review artifact assembled. No deployment step is configured."
+
+      - name: Upload review artifact only
+        uses: actions/upload-artifact@v4
+        with:
+          name: abf-smart-pro-review
+          path: artifact/
+          if-no-files-found: error
+          retention-days: 7
