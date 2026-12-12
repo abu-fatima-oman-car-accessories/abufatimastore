@@ -1,0 +1,184 @@
+.account-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f8f8, #ececec);
+}
+
+.account-navbar {
+  min-height: 72px;
+}
+
+.account-brand {
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.account-brand span {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.account-home-link {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.account-main {
+  display: grid;
+  min-height: calc(100vh - 72px);
+  place-items: center;
+  padding: 48px 16px;
+}
+
+.account-card {
+  width: min(100%, 480px);
+  padding: clamp(24px, 6vw, 42px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.account-card .eyebrow {
+  margin-bottom: 8px;
+}
+
+.account-card h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 2.6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}
+
+.account-intro {
+  margin: 12px 0 24px;
+  color: var(--muted);
+}
+
+.account-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 5px;
+  border-radius: 12px;
+  background: #f2f2f2;
+}
+
+.account-tab {
+  min-height: 44px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.account-tab.is-active {
+  background: var(--white);
+  color: var(--black);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.account-form {
+  display: grid;
+  gap: 10px;
+}
+
+.account-form label {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.account-form input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #d5d7db;
+  border-radius: 10px;
+  background: var(--white);
+}
+
+.account-form input:focus {
+  border-color: var(--red);
+  outline: 3px solid rgba(229, 9, 20, 0.12);
+}
+
+.account-form small {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.account-submit {
+  width: 100%;
+  min-height: 48px;
+  justify-content: center;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.text-button {
+  justify-self: center;
+  margin: 6px 0 0;
+  border: 0;
+  background: none;
+  color: var(--red-dark);
+  cursor: pointer;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.account-notice,
+.account-setup {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fff3f3;
+  color: #861018;
+  font-size: 0.92rem;
+}
+
+.account-notice[data-kind="success"] {
+  background: #edf8ef;
+  color: #17632a;
+}
+
+.account-setup p {
+  margin-bottom: 0;
+}
+
+.signed-in p {
+  overflow-wrap: anywhere;
+}
+
+.account-email {
+  color: var(--muted);
+}
+
+.account-back {
+  display: inline-block;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 520px) {
+  .account-navbar {
+    flex-direction: row;
+    padding: 0;
+  }
+
+  .account-brand span {
+    display: block;
+    font-size: 0.75rem;
+  }
+}
