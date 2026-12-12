@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#e50914">
+  <title>Account | Abu Fatima Car Accessories</title>
+  <meta name="description" content="Create or sign in to your Abu Fatima Car Accessories account.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="account.css">
+  <script type="module" src="account.js"></script>
+</head>
+<body class="account-page">
+  <header class="site-header">
+    <div class="container navbar account-navbar">
+      <a href="index.html" class="account-brand">Abu Fatima <span>Car Accessories</span></a>
+      <a class="account-home-link" href="index.html">Back to store</a>
+    </div>
+  </header>
+
+  <main class="account-main">
+    <section class="account-card" aria-labelledby="account-title">
+      <p class="eyebrow">Abu Fatima Car Accessories</p>
+      <h1 id="account-title">Your account</h1>
+      <p class="account-intro">Create an account with a username, email, and password. Sign in with your email and password.</p>
+
+      <div id="account-notice" class="account-notice" role="status" aria-live="polite" hidden></div>
+      <div id="account-setup" class="account-setup" hidden>
+        <strong>Account sign-in is not connected yet.</strong>
+        <p>Set up Supabase and add your project URL and public anon key to <code>account-config.js</code>.</p>
+      </div>
+
+      <div id="auth-forms" class="auth-forms" hidden>
+        <div class="account-tabs" role="tablist" aria-label="Account options">
+          <button class="account-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">Sign in</button>
+          <button class="account-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel">Create account</button>
+        </div>
+
+        <form id="login-panel" class="account-form" role="tabpanel" aria-labelledby="login-tab">
+          <label for="login-email">Email address</label>
+          <input id="login-email" name="email" type="email" autocomplete="email" required>
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-primary account-submit" type="submit">Sign in</button>
+          <button class="text-button" id="forgot-password" type="button">Forgot password?</button>
+        </form>
+
+        <form id="signup-panel" class="account-form" role="tabpanel" aria-labelledby="signup-tab" hidden>
+          <label for="signup-username">Username</label>
+          <input id="signup-username" name="username" type="text" autocomplete="nickname" minlength="3" maxlength="30" pattern="[A-Za-z0-9_]+" aria-describedby="username-help" required>
+          <small id="username-help">Use 3–30 letters, numbers, or underscores.</small>
+          <label for="signup-email">Email address</label>
+          <input id="signup-email" name="email" type="email" autocomplete="email" required>
+          <label for="signup-password">Password</label>
+          <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <small>Use at least 8 characters.</small>
+          <button class="btn btn-primary account-submit" type="submit">Create account</button>
+        </form>
+
+        <form id="reset-panel" class="account-form" hidden>
+          <label for="reset-password">New password</label>
+          <input id="reset-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+          <button class="btn btn-primary account-submit" type="submit">Save new password</button>
+        </form>
+      </div>
+
+      <section id="signed-in" class="signed-in" hidden aria-live="polite">
+        <p>You are signed in as <strong id="account-username"></strong>.</p>
+        <p id="account-email" class="account-email"></p>
+        <button id="sign-out" class="btn btn-dark account-submit" type="button">Sign out</button>
+      </section>
+
+      <a class="account-back" href="index.html">Return to the store</a>
+    </section>
+  </main>
+</body>
+</html>
