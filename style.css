@@ -35,6 +35,29 @@ a {
   text-decoration: none;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--white);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 101;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--black);
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
 img {
   display: block;
   max-width: 100%;
@@ -53,6 +76,11 @@ textarea {
 
 .section {
   padding: 110px 0;
+}
+
+.section[id],
+.tint-highlight[id] {
+  scroll-margin-top: 140px;
 }
 
 .section-light {
@@ -560,6 +588,28 @@ textarea {
   align-items: stretch;
 }
 
+.btn-whatsapp {
+  background: #128c7e;
+  color: var(--white);
+}
+
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 99;
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  color: #10251a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
 .contact-card {
   padding: 26px;
 }
@@ -635,6 +685,13 @@ textarea {
   color: rgba(255, 255, 255, 0.7);
 }
 
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  padding: 20px 0 30px;
+}
+
 .footer-inner {
   display: flex;
   justify-content: space-between;
@@ -645,6 +702,12 @@ textarea {
 
 .footer-inner strong {
   color: var(--white);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 20px;
+  text-align: center;
 }
 
 @media (max-width: 1080px) {
@@ -666,6 +729,10 @@ textarea {
 
   .contact-wrap {
     grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -722,7 +789,24 @@ textarea {
     grid-template-columns: 1fr;
   }
 
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
   .section {
     padding: 90px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
