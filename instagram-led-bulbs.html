@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GZ LED Car Bulbs | Abu Fatima Instagram Post</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e6ba68;
+      --gold-light: #ffe2a0;
+      --cream: #fffaf0;
+      --muted: #c9c4b8;
+      --black: #08090b;
+      --panel: #111318;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #d3d4d7;
+      color: var(--cream);
+      font-family: Manrope, Arial, sans-serif;
+    }
+
+    .post {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 54%, rgba(119, 87, 43, .22), transparent 49%),
+        repeating-linear-gradient(90deg, #0b0c0d 0 18px, #151514 19px 21px, #090a0b 22px 40px);
+    }
+
+    .post::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.08), transparent 35%, rgba(0,0,0,.7)),
+        linear-gradient(90deg, rgba(0,0,0,.5), transparent 50%, rgba(0,0,0,.44));
+    }
+
+    .top-gold {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 7px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      box-shadow: 0 0 30px rgba(230,186,104,.45);
+    }
+
+    .header {
+      position: absolute;
+      top: 48px;
+      left: 58px;
+      right: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .mark {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      color: var(--gold-light);
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+      box-shadow: 0 0 28px rgba(230,186,104,.2), inset 0 0 22px rgba(230,186,104,.08);
+    }
+
+    .brand-name {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .brand-subtitle {
+      margin-top: 6px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .23em;
+      text-transform: uppercase;
+    }
+
+    .location {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .intro {
+      position: absolute;
+      top: 178px;
+      left: 58px;
+      right: 58px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 15px 0 8px;
+      font-size: 52px;
+      line-height: 1;
+      letter-spacing: -.055em;
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .product-gallery {
+      position: absolute;
+      top: 335px;
+      left: 58px;
+      right: 58px;
+      height: 665px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 22px;
+    }
+
+    .hero-photo,
+    .detail-photo {
+      min-height: 0;
+      overflow: hidden;
+      border: 1px solid rgba(230,186,104,.62);
+      background: #f0f0ef;
+      box-shadow: 0 26px 65px rgba(0,0,0,.44), 0 0 24px rgba(230,186,104,.08);
+    }
+
+    .hero-photo {
+      position: relative;
+      border-radius: 22px;
+      min-width: 0;
+    }
+
+    .hero-photo img,
+    .detail-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      background: rgba(8,9,11,.88);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .detail-stack {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+      min-width: 0;
+      min-height: 0;
+    }
+
+    .detail-photo { border-radius: 16px; }
+
+    .side-copy {
+      position: absolute;
+      right: 58px;
+      bottom: 240px;
+      width: 260px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .side-copy strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--gold-light);
+      font-size: 12px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      position: absolute;
+      right: 58px;
+      bottom: 46px;
+      left: 58px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid rgba(230,186,104,.5);
+    }
+
+    .cta {
+      color: var(--gold-light);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .cta span {
+      display: block;
+      margin-top: 8px;
+      color: var(--cream);
+      font-size: 21px;
+      letter-spacing: .02em;
+      text-transform: none;
+    }
+
+    .contact { text-align: right; }
+
+    .phone {
+      color: var(--cream);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: .03em;
+    }
+
+    .instagram {
+      display: block;
+      margin-top: 7px;
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .arabic {
+      position: absolute;
+      left: 58px;
+      bottom: 204px;
+      color: var(--gold-light);
+      direction: rtl;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    @media (max-width: 1112px), (max-height: 1390px) {
+      body { overflow: hidden; }
+      .post {
+        transform: scale(min(calc((100vw - 24px) / 1080), calc((100vh - 24px) / 1350)));
+        transform-origin: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="post" aria-label="Instagram ad for GZ LED car bulbs">
+    <div class="top-gold"></div>
+    <header class="header">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">AF</div>
+        <div>
+          <div class="brand-name">Abu Fatima</div>
+          <div class="brand-subtitle">Car Accessories</div>
+        </div>
+      </div>
+      <div class="location">Barka, Oman</div>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow">Car lighting</div>
+      <h1>GZ LED Bulbs</h1>
+      <p class="subtitle">A fresh lighting upgrade for your vehicle</p>
+    </section>
+
+    <section class="product-gallery" aria-label="LED bulb product photos">
+      <div class="hero-photo">
+        <img src="images/gz-led-bulbs-main.jpeg" alt="Pack of GZ automotive LED bulbs">
+        <span class="product-badge">LED car bulbs</span>
+      </div>
+      <div class="detail-stack">
+        <div class="detail-photo">
+          <img src="images/gz-led-bulbs-blue-detail.jpeg" alt="Close view of one GZ LED bulb option">
+        </div>
+        <div class="detail-photo">
+          <img src="images/gz-led-bulbs-gold-detail.jpeg" alt="Close view of another GZ LED bulb option">
+        </div>
+      </div>
+    </section>
+
+    <p class="arabic" lang="ar">لمبات LED للسيارات</p>
+
+    <div class="side-copy">
+      <strong>Need help choosing?</strong>
+      Send your vehicle details and we’ll help check the correct bulb fitment.
+    </div>
+
+    <footer class="footer">
+      <div class="cta">
+        Ask us about fitment
+        <span>Message for price &amp; availability</span>
+      </div>
+      <div class="contact">
+        <div class="phone">+968 94652319</div>
+        <a class="instagram" href="https://www.instagram.com/abf_barka_car_accessories_/" target="_blank" rel="noopener">@abf_barka_car_accessories_</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
