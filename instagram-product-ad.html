@@ -29,9 +29,10 @@
     }
 
     .editor-toolbar {
-      position: fixed; z-index: 10; top: 16px; left: 16px;
-      display: flex; flex-wrap: wrap; gap: 8px;
-      max-width: min(520px, calc(100vw - 32px)); padding: 12px;
+      position: relative; z-index: 10;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px;
+      width: min(1080px, calc(100vw - 24px)); margin: 16px auto;
+      max-width: calc(100vw - 24px); padding: 12px;
       border: 1px solid #c9a45e; border-radius: 12px;
       background: #111318; box-shadow: 0 8px 28px rgba(0,0,0,.28);
       color: #fff; font: 600 13px Manrope, Arial, sans-serif;
@@ -269,10 +270,10 @@
     }
 
     @media (max-width: 1112px), (max-height: 1382px) {
-      body { overflow: hidden; }
+      body { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; overflow: auto; }
       .instagram-post {
-        transform: scale(min(calc((100vw - 24px) / 1080), calc((100vh - 24px) / 1350)));
-        transform-origin: center;
+        transform: scale(min(calc((100vw - 24px) / 1080), calc((100vh - 220px) / 1350)));
+        transform-origin: top center;
         flex: 0 0 auto;
       }
     }
@@ -283,6 +284,8 @@
     <input id="productNameInput" aria-label="Product name" value="Product Name" placeholder="Product name">
     <input id="productPriceInput" aria-label="Product price" value="" placeholder="Price (e.g. 12 OMR)">
     <input id="productDescriptionInput" aria-label="Product description" value="Add the key product detail here. Keep it clear, useful, and easy to scan." placeholder="Product details">
+    <input id="featureOneInput" aria-label="Product feature one" value="Feature one" placeholder="Feature one">
+    <input id="featureTwoInput" aria-label="Product feature two" value="Feature two" placeholder="Feature two">
     <label for="productImageInput">Upload product photo</label>
     <input id="productImageInput" type="file" accept="image/*">
     <button id="exportButton" type="button">Save PNG</button>
@@ -311,8 +314,8 @@
       <p class="description" id="productDescription">Add the key product detail here. Keep it clear, useful, and easy to scan.</p>
       <div class="product-price" id="productPrice"></div>
       <div class="benefits">
-        <span class="benefit">Feature one</span>
-        <span class="benefit">Feature two</span>
+        <span class="benefit" id="featureOne">Feature one</span>
+        <span class="benefit" id="featureTwo">Feature two</span>
         <span class="benefit">Available in store</span>
       </div>
     </section>
@@ -336,10 +339,17 @@
     syncText(nameInput, "productName");
     syncText(priceInput, "productPrice");
     syncText(descriptionInput, "productDescription");
+    syncText(document.getElementById("featureOneInput"), "featureOne");
+    syncText(document.getElementById("featureTwoInput"), "featureTwo");
 
     document.getElementById("productImageInput").addEventListener("change", event => {
       const file = event.target.files && event.target.files[0];
       if (!file || !file.type.startsWith("image/")) return;
+      if (file.size > 15 * 1024 * 1024) {
+        alert("Please choose an image smaller than 15 MB.");
+        event.target.value = "";
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         const image = document.getElementById("productImage");
