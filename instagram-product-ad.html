@@ -28,6 +28,25 @@
       font-family: Manrope, Arial, sans-serif;
     }
 
+    .editor-toolbar {
+      position: fixed; z-index: 10; top: 16px; left: 16px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      max-width: min(520px, calc(100vw - 32px)); padding: 12px;
+      border: 1px solid #c9a45e; border-radius: 12px;
+      background: #111318; box-shadow: 0 8px 28px rgba(0,0,0,.28);
+      color: #fff; font: 600 13px Manrope, Arial, sans-serif;
+    }
+    .editor-toolbar input:not([type="file"]) {
+      width: 130px; min-width: 0; padding: 8px;
+      border: 1px solid #80683f; border-radius: 6px;
+      background: #202228; color: #fff;
+    }
+    .editor-toolbar button, .editor-toolbar label {
+      padding: 9px 12px; border: 1px solid #c9a45e;
+      border-radius: 6px; background: #2a2419;
+      color: #ffe2a0; cursor: pointer;
+    }
+    .editor-toolbar input[type="file"] { display: none; }
     .instagram-post {
       position: relative;
       width: 1080px;
@@ -158,6 +177,11 @@
       font-size: 44px;
     }
 
+    .product-price {
+      margin-top: 18px; color: var(--gold-light);
+      font-size: 30px; font-weight: 800; letter-spacing: .02em;
+    }
+
     .copy {
       position: absolute;
       top: 906px;
@@ -255,7 +279,15 @@
   </style>
 </head>
 <body>
-  <main class="instagram-post" aria-label="Abu Fatima Instagram product advertisement">
+  <div class="editor-toolbar" aria-label="Change product details only">
+    <input id="productNameInput" aria-label="Product name" value="Product Name" placeholder="Product name">
+    <input id="productPriceInput" aria-label="Product price" value="" placeholder="Price (e.g. 12 OMR)">
+    <input id="productDescriptionInput" aria-label="Product description" value="Add the key product detail here. Keep it clear, useful, and easy to scan." placeholder="Product details">
+    <label for="productImageInput">Upload product photo</label>
+    <input id="productImageInput" type="file" accept="image/*">
+    <button id="exportButton" type="button">Save PNG</button>
+  </div>
+  <main class="instagram-post" id="adCanvas" aria-label="Abu Fatima Instagram product advertisement">
     <div class="gold-rule"></div>
     <header class="header">
       <div class="brand">
@@ -268,14 +300,16 @@
       <div class="location">Barka, Oman</div>
     </header>
 
-    <div class="product-photo" aria-label="Product photo placeholder">
-      <div class="photo-placeholder"><span>✦</span>Your product photo</div>
+    <div class="product-photo" aria-label="Product photo">
+      <div class="photo-placeholder" id="photoPlaceholder"><span>✦</span>Upload your product photo</div>
+      <img id="productImage" alt="Selected product" hidden>
     </div>
 
     <section class="copy">
       <div class="eyebrow">Featured at Abu Fatima</div>
-      <h1>Product Name</h1>
-      <p class="description">Add the key product detail here. Keep it clear, useful, and easy to scan.</p>
+      <h1 id="productName">Product Name</h1>
+      <p class="description" id="productDescription">Add the key product detail here. Keep it clear, useful, and easy to scan.</p>
+      <div class="product-price" id="productPrice"></div>
       <div class="benefits">
         <span class="benefit">Feature one</span>
         <span class="benefit">Feature two</span>
@@ -291,5 +325,44 @@
       <div class="phone">+968 94652319</div>
     </footer>
   </main>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script>
+    const nameInput = document.getElementById("productNameInput");
+    const priceInput = document.getElementById("productPriceInput");
+    const descriptionInput = document.getElementById("productDescriptionInput");
+    const syncText = (input, target) => input.addEventListener("input", () => {
+      document.getElementById(target).textContent = input.value;
+    });
+    syncText(nameInput, "productName");
+    syncText(priceInput, "productPrice");
+    syncText(descriptionInput, "productDescription");
+
+    document.getElementById("productImageInput").addEventListener("change", event => {
+      const file = event.target.files && event.target.files[0];
+      if (!file || !file.type.startsWith("image/")) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const image = document.getElementById("productImage");
+        image.src = reader.result;
+        image.hidden = false;
+        document.getElementById("photoPlaceholder").hidden = true;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("exportButton").addEventListener("click", async () => {
+      if (!window.html2canvas) {
+        alert("Image export library could not load. Please check your internet connection.");
+        return;
+      }
+      const canvas = await html2canvas(document.getElementById("adCanvas"), {
+        scale: 2, backgroundColor: "#08090b", useCORS: true
+      });
+      const link = document.createElement("a");
+      link.download = "abu-fatima-product-ad.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+  </script>
 </body>
 </html>
